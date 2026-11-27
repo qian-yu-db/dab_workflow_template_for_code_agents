@@ -90,3 +90,4 @@ temp/
 diagrams/*.png
 diagrams/*.svg
 !diagrams/.gitkeep
+CLAUDE.md

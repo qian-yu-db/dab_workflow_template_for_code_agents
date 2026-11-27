@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph Pipeline["Document Processing Pipeline"]
+        direction TB
+
+        clean["00-clean-pipeline-tables<br>Clean Pipeline Tables"]
+        parse["01_parse_documents<br>Parse Documents"]
+        extract["02_extract_document_content<br>Extract Document Content"]
+
+        clean --> parse
+        parse --> extract
+    end
+
+    subgraph Inputs["Input Sources"]
+        direction TB
+        source_files[("Source Volume<br>PDFs, Images")]
+    end
+
+    subgraph Outputs["Output Tables"]
+        direction TB
+        raw_table[("parsed_documents_raw<br>Delta Table")]
+        content_table[("parsed_documents_content<br>Delta Table")]
+    end
+
+    source_files --> parse
+    parse --> raw_table
+    raw_table --> extract
+    extract --> content_table
+
+    style clean fill:#ffcccc,stroke:#cc0000
+    style parse fill:#cce5ff,stroke:#0066cc
+    style extract fill:#ccffcc,stroke:#009900
+    style raw_table fill:#fff2cc,stroke:#cc9900
+    style content_table fill:#fff2cc,stroke:#cc9900
